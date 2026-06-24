@@ -53,3 +53,35 @@ if err := c.Request.ParseForm(); err != nil {
 
 # 06-获取路径参数
 
+# 07-gin绑定参数
+
+err := c.ShouldBind(&u)
+
+c是gin的上下文 绑定可以根据请求的类型去进行对应的映射
+
+
+# 08-文件上传
+f, err := c.FormFile("file1") //单个文件获取办法
+
+form, err := c.MultipartForm() //多个文件获取办法
+
+files := form.File["filename"]
+files 长这样[0x138938900c0 0x1389380f500] 用的时候就需要循环
+for index, fileValue := range files {
+    拼接存储地址
+    拿到fileValue和存储地址直接存
+}
+
+# 09-重定向
+
+# 10-gin路由和路由组
+// 路由组写法
+videoGroup := r.Group("/video")
+videoGroup.GET("/index", func(ctx *gin.Context) { ctx.JSON(200, gin.H{"msg": "video index"}) })
+
+# 11-中间件
+中间件比如登录认证 权限校验 数据分页 记录日志 耗时统计等
+中间件里面 启用协程的时候 不能使用原始的上下文 c *gin.Context 必须使用只读副本c.Copy()
+
+# 12-GORM连接mysql基本连接
+

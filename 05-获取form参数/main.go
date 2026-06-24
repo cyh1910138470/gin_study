@@ -34,7 +34,7 @@ func Login(c *gin.Context) {
 	// 	password = "admin"
 	// }
 
-	//获取所有参数 用于 x-www-form-urlencoded
+	// 获取所有参数 用于 x-www-form-urlencoded
 	// if err := c.Request.ParseForm(); err != nil {
 	// 	// 解析表单
 	// 	c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
