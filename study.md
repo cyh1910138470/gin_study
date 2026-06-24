@@ -84,4 +84,24 @@ videoGroup.GET("/index", func(ctx *gin.Context) { ctx.JSON(200, gin.H{"msg": "vi
 中间件里面 启用协程的时候 不能使用原始的上下文 c *gin.Context 必须使用只读副本c.Copy()
 
 # 12-GORM连接mysql基本连接
+安装 
+go get -u gorm.io/gorm
+go get -u gorm.io/driver/mysql
 
+连接数据库 	dsn := "root:root@tcp(127.0.0.1:3306)/test?charset=utf8mb4&parseTime=True&loc=Local"
+db, err := gorm.Open(mysql.Open(dsn), &gorm.Config{})
+
+断连 	sqlDB, err := db.DB()
+defer sqlDB.Close()
+
+增 	u1 := UserInfo{
+		ID:     1,
+		Name:   "kenshin",
+		Gender: "man",
+		Hobby:  "talk",
+	}
+	db.Create(&u1)
+
+删  db.Delete(&u)
+改 	db.Model(&u).Update("hobby", "彩票")
+查 	var u UserInfo db.First(&u) // 查询表中的第一条数据
