@@ -26,7 +26,7 @@ func main() {
 	sqlDB, err := db.DB()
 	defer sqlDB.Close()
 
-	// 创建标 自动迁移 （把结构体和数据表进行对应）
+	// 创建表 自动迁移 （把结构体和数据表进行对应）
 	db.AutoMigrate(&UserInfo{})
 
 	// 1.创建数据行

@@ -105,3 +105,66 @@ defer sqlDB.Close()
 删  db.Delete(&u)
 改 	db.Model(&u).Update("hobby", "彩票")
 查 	var u UserInfo db.First(&u) // 查询表中的第一条数据
+
+# 13-GORM模型定义Model
+// 定义模型
+type User struct {
+	gorm.Model   // 内嵌gorm.Model
+	Name         string
+	Age          sql.NullInt64 `gorm:"column:user_age"` // 零值类型 把age改为user_age
+	Birthday     *time.Time
+	Email        string  `gorm:"type:varchar(100);unique_index"`
+	Role         string  `gorm:"size:255"`        // 设置字段大小为255
+	MemberNumber *string `gorm:"unique;not null"` // 设置会员号（member number）唯一并且不为空
+	Num          int     `gorm:"AUTO_INCREMENT"`  // 设置 num 为自增类型
+	Address      string  `gorm:"index:addr"`      // 给address字段创建名为addr的索引
+	IgnoreMe     int     `gorm:"-"`               // 忽略本字段
+}
+
+type Animal struct {
+	AnimalID int64 `gorm:"primary_key"`
+	Name     string
+	Age      int64
+}
+
+// 相当于当db.create(&Animal{})的时候 创建表名为这个return的内容
+func (Animal) TableName() string {
+	return "Animalself"
+}
+
+# 15-GORM查询数据
+
+
+# 16-GO连接mysql数据库
+go get -u github.com/go-sql-driver/mysql
+go get 包路径 就是下载第三方依赖
+
+package main
+
+import (
+	"database/sql"
+	"fmt"
+
+	_ "github.com/go-sql-driver/mysql"
+)
+
+func main() {
+	db, _ := sql.Open("mysql", "root:root@tcp(127.0.0.1:3306)/test")
+	if err := db.Ping(); err != nil {
+		fmt.Printf("连接失败: %v\n", err)
+	}
+}
+
+# 17-查询单条记录
+建表
+CREATE TABLE `user` (
+    `id` INT(11) NOT NULL AUTO_INCREMENT COMMENT '主键ID',
+    `name` VARCHAR(50) NOT NULL COMMENT '姓名',
+    `age` INT(3) DEFAULT NULL COMMENT '年龄',
+    PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户表';
+
+存数据
+// 必须对rowObj调用scan方法 因为这个方法会释放连接
+rowObj := db.QueryRow(sqlStr, 2).Scan(&u.id, &u.Name, &u.Age)
+
